@@ -1,0 +1,20 @@
+ 'Y+K'
+BASIC MODEL FILES:
+  'EOS/Crust/Crust_EOS_Cat_HZD-NV2.dat'
+  'EOS/Y+K_EOS-300-L65_Cat.dat'
+   'TOV/Profile/Y+K_EOS_300/Prof_2.10.dat'
+OTHER MODEL FILES:
+  'I_Files/I_Struct_1.6e14-4.0e11-1e10_normal.dat'
+  'I_Files/I_Bound_Acc3.dat'
+  'I_Files/I_Pairing_Y+K.dat'
+  'I_Files/I_Neutrino_1.dat'
+  'I_Files/I_Conduct_32.dat'
+  'I_Files/I_Heat_0.dat'
+  'I_Files/I_Bfield_0.dat'
+  'I_Files/I_Accretion_0.dat'
+OUTPUT FILES:
+ 'Model_1/I.dat'
+  'Model_1/NScool300_Deep_higheta/Teff_Y+K_2.10.dat'
+  'Model_1/NScool300_Deep_higheta/Temp_Y+K_2.10.dat'
+  'Model_1/NScool300_Deep_higheta/Star_Y+K_2.10.dat'
+END
