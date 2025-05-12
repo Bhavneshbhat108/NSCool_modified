@@ -1728,6 +1728,11 @@ c ***** 1s0 proton superconductivity **********************************
        do i=0,icore
         tcp(i)=max(1.d0,tdp1_deep(bar(i)))*fp1s0
        end do
+!Deep Model SF modified by B.Bhat
+      else if(sfp1s0.eq.11.)then
+       do i=0,icore
+        tcp(i)=max(1.d0,tdp1_deep_new(bar(i)))*fp1s0
+       end do
 c     Using Neutron 1S0 gaps for Protons:
       else if(sfp1s0.eq.21.)then
        do i=0,icore
