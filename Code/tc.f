@@ -2239,6 +2239,88 @@ c ****************************
       tdp1_deep=tcn1
       return
       end
+
+c***********************************************************************
+c***********************************************************************
+      function tdp1_deep_new(nbar)
+c***********************************************************************
+c calculate the neutron 1S0 superfluidity critical temperature from Negrerious et al. 2018
+c uses a cubic spline interpolation. Note that the input variable is number density [fm^-3], not fermi-wave number density.
+c***********************************************************************
+      implicit real*8 (a-h,k-z)
+      !parameter (imax=19)
+      parameter (imax=47)
+      dimension uB0(imax),nB0(imax),Tc0(imax),t0(imax),t2(imax)
+      save uB0,nB0,Tc0,t2,done
+      real(8),parameter ::nsat_N18 = 0.155d0
+      !Added by AD on 20240607
+      data uB0/1.785d0,1.784d0,1.786d0,1.793d0,1.800d0,
+     1     1.801d0,1.794d0,1.808d0,1.799d0,1.810d0,
+     2     1.819d0,1.827d0,1.837d0,1.844d0,1.861d0,
+     3     1.887d0,1.928d0,1.979d0,2.049d0,2.176d0,
+     4     2.336d0,2.447d0,2.580d0,2.730d0,2.834d0,
+     5     2.938d0,3.078d0,3.178d0,3.329d0,3.534d0,
+     6     3.721d0,3.916d0,4.098d0,4.249d0,4.416d0,
+     7     4.566d0,4.700d0,4.836d0,4.988d0/
+
+      data Tc0/3.754d8,4.527d8,5.373d8,6.145d8,6.912d8,
+     1     7.976d8,9.087d8,1.032d9,1.251d9,1.570d9,
+     2     1.891d9,2.343d9,2.858d9,3.512d9,4.315d9,
+     3     5.440d9,6.610d9,8.143d9,9.566d9,1.057d10,
+     4     1.049d10,1.057d10,1.052d10,9.677d9,9.641d9,
+     5     9.554d9,9.499d9,9.864d9,1.024d10,1.064d10,
+     6     1.072d10,1.114d10,1.122d10,1.143d10,1.137d10,
+     7     1.135d10,1.135d10,1.130d10,1.123d10/
+      
+!     data nB0/0.27309399d0,0.27309399d0,0.29156969d0,0.32505691d0,
+!     1     0.35854412d0,0.38856714d0,0.30196228d0,0.28233184d0,
+!     2     0.41859015d0,0.45554156d0,0.4901835d0,0.52367072d0,
+!     3     0.55022954d0,0.58025256d0,0.61027558d0,0.63914386d0,
+!     4     0.67032161d0,0.70034463d0,0.73383184d0/
+!     data Tc0/7.86597938d07,2.79072165d09,6.36103093d09,8.38649485d09,
+!     1         8.35216495d09,9.17608247d09,7.32226804d09,4.78185567d09,
+!     2         9.79402062d09,1.01716495d10,1.04462887d10,1.06179381d10,
+!     3         1.06865979d10,1.07552577d10,1.07895876d10,1.08239175d10,
+!     4         1.08239175d10,1.08239175d10,1.08925773d10/
+      
+c **** Generate t2 if first access: ***************************
+      if (done.eq.1.0) goto 100
+         do i=1,imax
+            nB0(i) = uB0(i) * nsat_N18
+c     t0(i)=d0(i)/1.76d0*1.1604d10
+            t0(i) = Tc0(i)
+         end do
+c **** Get t2 if first access:
+         call spline_here(nB0,Tc0,imax,0.d0,0.d0,t2)
+         done=1.0
+c ****************************
+  100 continue
+      if (nbar.le.nB0(1)) then
+         tcn1=0.
+      else if (nbar.ge.nB0(imax)) then
+         tcn1=t0(imax)
+      else
+         i1=1
+         i2=imax
+ 1       if ((i2-i1).gt.1) then
+            i=(i1+i2)/2
+            if (nB0(i).gt.nbar) then
+               i2=i
+            else
+               i1=i
+            endif
+            goto 1
+         endif
+         deln=nB0(i2)-nB0(i1)
+         a=(nB0(i2)-nbar)/deln
+         b=(nbar-nB0(i1))/deln
+         tcn1=a*t0(i1)+b*t0(i2)+
+     1  ((a**3-a)*t2(i1)+(b**3-b)*t2(i2))*(deln**2)/6.
+      end if
+      tdp1_deep=tcn1
+      return
+      end
+
 !!Added by AD (but not written)
 !! > Bhavnesh, please modify below of [Xi^-Xi^-] SF models. For instance, please take
 !! Figure 6 in Zhong-Hao Tu, Phys. Rev. C 106, 025806 (2022)
