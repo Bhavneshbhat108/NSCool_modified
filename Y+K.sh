@@ -30,6 +30,7 @@ sed -i -e 19d Model_1/${INPUT}.in
 sed -i -e "19s#^#  'Model_1/$Directory/Star_Y+K_${mass}.dat'\n#g" ./Model_1/${INPUT}.in
 
 expect -c "
+log_user 1
 set timeout 10
 spawn ./NSCool.out
 expect \" Input master file =\"

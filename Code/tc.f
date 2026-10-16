@@ -2322,7 +2322,7 @@ c ****************************
          tcn1=a*t0(i1)+b*t0(i2)+
      1  ((a**3-a)*t2(i1)+(b**3-b)*t2(i2))*(deln**2)/6.
       end if
-      tdp1_deep=tcn1
+      tdp1_deep_new=tcn1
       return
       end
 
