@@ -612,8 +612,8 @@ c ***********************************************************************
 
  455  open (unit=15,file=
       !Modified by AD
-     1     'Profile/Y+K_Onset_400/Prof_'//cmass//'.dat',
-!    1     'Profile/Y+K_Onset_400_Prof_'//cmass//'.dat',
+     1     'Profile/Y+K_EOS-pure_nucleon/Prof_'//cmass//'.dat',
+!    1     'Profile/Y+K_EOS-pure_nucleon_Prof_'//cmass//'.dat',
      2      status='replace',err=456)
 !     2      status='new',err=456)
       write(15,10001) 6, imax, icore, idrip
@@ -782,7 +782,7 @@ c
 !read(*,*) card
 !         card = "eos='APR_EOS_Cat.dat'"
          !! Modified by A.Dohi
-         card = "eos='Y+K_EOS-400-L65_Cat.dat'"
+         card = "eos='Y+K_EOS-pure_nucleon-L65_Cat.dat'"
       else if (isave == 3)then
          card = "geteos"
 !!! If you want to obtain MR relation not structure data, please comment out below sentences between ==================================================================================== . Otherwise, do not comment out !!
@@ -805,7 +805,9 @@ c
          card = "go"
       else if (isave == 4)then
          !! > Bhavnesh, the mass can be changed freely (but be careful that some narrow mass regions seem wrong, so please check the output data every you run)
-         card = 'targetmass=2.02'
+         read(*,*) target_mass
+         write(card,'(A,F5.2)')'targetmass=',target_mass
+         !card = 'targetmass=1.90'
          !card = 'targetmass=2.00'
       else if (isave == 7)then
          print*,'NS Structure was created !!'

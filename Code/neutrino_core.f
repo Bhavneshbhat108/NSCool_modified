@@ -625,7 +625,7 @@ c Sigma+ pairing suppression:
       
 
 c****
-c      r_np  =min(rn,rp)
+      r_np  =min(rn,rp)
       r_lap =min(rla,rp)
       r_smn =min(rsm,rn)
       r_smla=min(rsm,rla)

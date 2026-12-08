@@ -1,6 +1,6 @@
 #--------------------------------------------------------------------------------
 # For the Intel compiler ifort:
-COMPILER = ifort
+COMPILER = gfortran
 #OPTIONS  = -O3 -m64
 #OPTIONS  = -O3
 #PLOT_LIB = -L/opt/pgplot/pgplot_ifort -lpgplot -L/usr/X11R6/lib -lX11
@@ -11,7 +11,7 @@ COMPILER = ifort
 #OPTIONS  = -O3 -m64
 #OPTIONS  = -O3
 # The -Wall option prints out many "Warnings", good for debugging:
-OPTIONS  = -O3 -m64 -traceback
+OPTIONS  = -O3 -std=legacy -fno-automatic -fbacktrace
 #PLOT_LIB = -L/sw/lib/pgplot -lpgplot -L/usr/X11R6/lib -lX11
 #PLOT_LIB = -L/usr/local/pgplot -lpgplot -L/usr/X11R6/lib -lX11 -lcc_dynamic
 #--------------------------------------------------------------------------------
@@ -37,6 +37,8 @@ DEPENDS  = precool.o \
 NSCool.out: NSCool.o $(DEPENDS)
 	$(COMPILER) $(OPTIONS) -o NSCool.out NSCool.o $(DEPENDS) $(PLOT_LIB)
 	cp ./NSCool.out ../
+
+NSCool.o $(DEPENDS): $(wildcard *.inc.f) makefile
 
 NSCool.o: NSCool.f NSCool_READ.inc.f NSCool_OPEN.inc.f NSCool_PRINT.inc.f NSCool_INIT_TPROF.inc.f
 	$(COMPILER) $(OPTIONS) -c NSCool.f
