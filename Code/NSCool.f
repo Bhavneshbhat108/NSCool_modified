@@ -47,6 +47,9 @@ c *********************************************************************
       INCLUDE 'spec_heat.inc.f'
       INCLUDE 'mag_field.inc.f'
       INCLUDE 'control_nu.inc.f'
+      INCLUDE 'control_kc.inc.f'
+      logical kc_exists
+      integer ios_kc
       INCLUDE 'control_con.inc.f'
       INCLUDE 'control_heat.inc.f'
       INCLUDE 'accretion.inc.f'
@@ -117,6 +120,7 @@ C***** Local variable used only in the main program
 !!Added by AD
      6     ,qdurca_kmp(0:isize),qdurca_kmla(0:isize),qpbf_q(0:isize),
      7     qdurca_kmxi(0:isize),qfast(0:isize),qdurca_q(0:isize),
+     7     qdurca_knla(0:isize),
      8     qmurca_q(0:isize),qpbf_n1s0(0:isize),qpbf_n3p2(0:isize),
      9     qpbf_p1s0(0:isize),qpbf_l1s0(0:isize),qpbf_x1s0(0:isize)
 !     9     qpbf_p1s0(0:isize),qpbf_q(0:isize)
@@ -556,7 +560,7 @@ c *********************************************************************
      3   qdurca_smn(i),qdurca_smla(i),qdurca_sms0(i),
        !!Added by AD
      3   qdurca_xmla(i),qdurca_kmn(i),qdurca_kmp(i),qdurca_kmla(i),
-     4   qdurca_kmxi(i),qfast(i),
+     4   qdurca_kmxi(i),qdurca_knla(i),qfast(i),
      5   qdurca_q(i),qmurca_q(i),
      6   qpbf_n1s0(i),qpbf_n3p2(i),qpbf_p1s0(i),
        !!Added by AD
@@ -632,7 +636,7 @@ c *********************************************************************
      1          qn00,qn01,qn02,qn03,qn04,qn05,qn06,qn07,qn08,qn09,qn10,
      2      qn11,qn12,qn13,qn14,qn15,qn16,qn17,qn18,qn19,qn20,
 !!Modified by AD
-     3      qn21,qn22,qn23,qn24,qn25,qn26,qn27,qn28,qn29,qn30,
+     3      qn21,qn31,qn22,qn23,qn24,qn25,qn26,qn27,qn28,qn29,qn30,
      4      debug,naa)
        !write(*,'(3es11.3)') t,d,qnu1(i)
        call heating(i,time,dtime,t,d,a,a1,z,tcp(i),
@@ -1053,7 +1057,7 @@ c *********************************************************************
        lnu0=0.d0
        lh  =0.d0
        lh0 =0.d0
-       do i=1,imax,1
+       do i=1,imax,2
           !write(*,'(2es12.5)') lnu
 
         lnu =lnu +e2phi(i)* qnu(i)*(dvol(i)+dvol(i+1))
@@ -1085,6 +1089,8 @@ c     neutrino luminosity. The other ones are only informative.
       lpbf_n1S0  =0.0d0
       lpbf_n3P2  =0.0d0
       lpbf_p1S0  =0.0d0
+      lpbf_L1S0  =0.0d0
+      lpbf_X1S0  =0.0d0
 !!Added by AD
       lqdurca_np=0.d0
       lqdurca_lap=0.d0
@@ -1093,6 +1099,7 @@ c     neutrino luminosity. The other ones are only informative.
       lqdurca_kmp=0.d0
       lqdurca_kmla=0.d0
       lqdurca_kmxi=0.d0
+      lqdurca_knla=0.d0
 
       !!Note that below is the neutrino luminosity of each process, by AD
       do i=1,imax,2
@@ -1114,6 +1121,8 @@ c     neutrino luminosity. The other ones are only informative.
        lqdurca_kmp=lqdurca_kmp+qdurca_kmp(i)*(dvol(i)+dvol(i+1))*e2p
        lqdurca_kmla=lqdurca_kmla+qdurca_kmla(i)*(dvol(i)+dvol(i+1))*e2p
        lqdurca_kmxi=lqdurca_kmxi+qdurca_kmxi(i)*(dvol(i)+dvol(i+1))*e2p
+       lqdurca_knla=lqdurca_knla+
+     1                qdurca_knla(i)*(dvol(i)+dvol(i+1))*e2p
 
 
       end do

@@ -4,7 +4,7 @@
 !!Added by AD, B.Bhat
      4     idurca_xmla(0:isize),idurca_kmn(0:isize),
      5     idurca_kmp(0:isize),idurca_kmla(0:isize),
-     6     idurca_kmxi(0:isize),
+     6     idurca_kmxi(0:isize),idurca_knla(0:isize),
      7     idurca_quqd(0:isize),idurca_quqs(0:isize)
       
       common/control_nu/rhoexo,cexo_0,cexo,pexo,pexosn,pexosp,
@@ -16,5 +16,5 @@
      7     idurca_np,idurca_lap,idurca_smn,idurca_smla,idurca_sms0,
 !!Added by AD, B.Bhat
      8     idurca_xmla,idurca_kmn,idurca_kmp,idurca_kmla,
-     9     idurca_kmxi,idurca_quqd,idurca_quqs
+     9     idurca_kmxi,idurca_knla,idurca_quqd,idurca_quqs
 

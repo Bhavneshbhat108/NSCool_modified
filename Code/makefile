@@ -1,16 +1,17 @@
 #--------------------------------------------------------------------------------
 # For the Intel compiler ifort:
-COMPILER = gfortran
+# COMPILER = ifort
 #OPTIONS  = -O3 -m64
 #OPTIONS  = -O3
 #PLOT_LIB = -L/opt/pgplot/pgplot_ifort -lpgplot -L/usr/X11R6/lib -lX11
 #PLOT_LIB = -L/usr/local/pgplot -lpgplot -L/usr/X11R6/lib -lX11
 #--------------------------------------------------------------------------------
 # For the GNU compiler gfortran:
-#COMPILER = /sw/bin/gfortran
+COMPILER = gfortran
 #OPTIONS  = -O3 -m64
 #OPTIONS  = -O3
 # The -Wall option prints out many "Warnings", good for debugging:
+# Legacy source uses saved local state. Keep fixed-form's 72-column limit.
 OPTIONS  = -O3 -std=legacy -fno-automatic -fbacktrace
 #PLOT_LIB = -L/sw/lib/pgplot -lpgplot -L/usr/X11R6/lib -lX11
 #PLOT_LIB = -L/usr/local/pgplot -lpgplot -L/usr/X11R6/lib -lX11 -lcc_dynamic
@@ -26,7 +27,7 @@ OPTIONS  = -O3 -std=legacy -fno-automatic -fbacktrace
 DEPENDS  = precool.o \
            conductivity.o conductivity_core.o conductivity_crust.o \
            opacity.o \
-           neutrino.o neutrino_core.o neutrino_crust.o \
+           neutrino.o neutrino_core.o neutrino_crust.o neutrino_kc.o \
            heating.o spec_heat.o density.o boundary.o tc.o tc_Ioffe.o\
            eff_mass.o rotation.o accretion.o magnetic.o Tools.o
 #--------------------------------------------------------------------------------
@@ -38,6 +39,7 @@ NSCool.out: NSCool.o $(DEPENDS)
 	$(COMPILER) $(OPTIONS) -o NSCool.out NSCool.o $(DEPENDS) $(PLOT_LIB)
 	cp ./NSCool.out ../
 
+# Shared COMMON layouts must be rebuilt consistently.
 NSCool.o $(DEPENDS): $(wildcard *.inc.f) makefile
 
 NSCool.o: NSCool.f NSCool_READ.inc.f NSCool_OPEN.inc.f NSCool_PRINT.inc.f NSCool_INIT_TPROF.inc.f
@@ -56,6 +58,8 @@ neutrino.o: neutrino.f
 	$(COMPILER) $(OPTIONS) -c neutrino.f
 neutrino_core.o: neutrino_core.f
 	$(COMPILER) $(OPTIONS) -c neutrino_core.f
+neutrino_kc.o: neutrino_kc.f
+	$(COMPILER) $(OPTIONS) -c neutrino_kc.f
 neutrino_crust.o: neutrino_crust.f
 	$(COMPILER) $(OPTIONS) -c neutrino_crust.f
 heating.o: heating.f

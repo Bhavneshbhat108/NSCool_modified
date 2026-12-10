@@ -1,0 +1,13 @@
+1  1
+INU_KC IKC_MASS
+INU_KC: 0 = legacy rates; 1 = relativistic; 2 = PDF nonrelativistic.
+IKC_MASS: 1 = Dirac/free EOS masses; 2 = Landau/free EOS masses.
+Applies to Y+K models only. Other EOS formats keep legacy rates.
+Mass definitions follow note-on-emissivity-Table.pdf, page 2:
+M_D = M_b - scalar fields - Sigma_Kb*(1-cos(theta)).
+M_L = sqrt(p_F**2 + M_D**2), using MeV and c=1.
+The note labels M:P as Landau/free and Q:T as Dirac/free (p,n,La,Xi).
+The older 22-column Y+K EOS has only one mass set and ambiguous labels.
+Dirac is its explicit default: many rows fail M_L >= p_F if read as Landau.
+This does not establish which columns were exported into that older file.
+This convention applies to the new emissivities, not other microphysics.

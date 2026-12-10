@@ -415,6 +415,9 @@ c Y+K:
 !     4      yprot_t(i)-yelect_t(i)-ymuon_t(i)-yxminus_t(i)-ykminus_t(i)
            !!AD's comment: Below four sentences should be removed since they are generally not zero in Y+K EOS.
 
+c Legacy condensate angles are separate from thetaK.
+           theta_k_t(i)=0.d0
+           theta_p_t(i)=0.d0
            yquarku_t(i)=0.0d0
            yquarkd_t(i)=0.0d0
            yquarks_t(i)=0.0d0
@@ -1012,6 +1015,9 @@ c *********************************************************************
        INCLUDE 'profile_comp.inc.f'
        INCLUDE 'fermi.inc.f'
        INCLUDE 'control_nu.inc.f'
+       INCLUDE 'control_kc.inc.f'
+       integer kc_urca_flag
+       external kc_urca_flag
        parameter(pi=3.14159265d0)
 c ****  Calculate the fermi momenta in the core:
         do j=0,icore
@@ -1296,6 +1302,28 @@ c qu-qs:
         !write(*,*) j,rrho(j),idurca_kmp(j),idurca_kmla(j),idurca_kmxi(j)
       end do
       !stop 2
+      do j=0,imax
+       idurca_knla(j)=0
+      end do
+      if (inu_kc.ne.0) then
+       do j=0,icore
+        idurca_np(j)=kc_urca_flag(kfn(j),kfp(j),kfe(j),kfm(j))
+        idurca_lap(j)=kc_urca_flag(kfla(j),kfp(j),kfe(j),kfm(j))
+        idurca_kmn(j)=0
+        idurca_kmp(j)=0
+        idurca_kmla(j)=0
+        idurca_kmxi(j)=0
+        if (sin(thetaK(j)).ne.0.d0) then
+         idurca_kmn(j)=kc_urca_flag(kfn(j),kfn(j),kfe(j),kfm(j))
+         idurca_kmp(j)=kc_urca_flag(kfp(j),kfp(j),kfe(j),kfm(j))
+         idurca_kmla(j)=kc_urca_flag(kfla(j),kfla(j),kfe(j),kfm(j))
+         idurca_kmxi(j)=kc_urca_flag(kfxi(j),kfxi(j),kfe(j),kfm(j))
+        end if
+        if (sin(thetaK(j)/2.d0).ne.0.d0) then
+         idurca_knla(j)=kc_urca_flag(kfn(j),kfla(j),kfe(j),kfm(j))
+        end if
+       end do
+      end if
        return
       end
 c *********************************************************************

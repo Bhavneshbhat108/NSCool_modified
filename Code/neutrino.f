@@ -4,6 +4,7 @@
      3   qdurca_np,qdurca_lap,qdurca_smn,qdurca_smla,qdurca_sms0,
 !!Added by AD
      4     qdurca_xmla,qdurca_kmn,qdurca_kmp,qdurca_kmla,qdurca_kmxi,
+     4     qdurca_knla,
      5   qfast,
      6   qdurca_q,qmurca_q,
      7   qpbf_n1s0,qpbf_n3p2,qpbf_p1s0,
@@ -25,6 +26,7 @@ c **** checked  august 21 1991 **************
       !!Added by AD
 !      INCLUDE 'profile_nu.inc.f'
 
+      qdurca_knla=0.d0
       if (debug.ge.2.) print *,'Entering subroutine `neutrino'' ',
      2       ' T, rho, A, Z = ',t,rho,a,z
 !      write(*,'(i8,5es12.3)') i,t,rho,kfe(i),kfp(i),kfm(i)
@@ -139,7 +141,7 @@ c *** URCA et al. PROCESSES:
      1                        qdurca_smn,qdurca_smla,qdurca_sms0,
              !!Added by AD
      2              qdurca_xmla,qdurca_kmn,qdurca_kmp,qdurca_kmla,
-     3              qdurca_kmxi)
+     3              qdurca_kmxi,qdurca_knla)
 !             write(*,*) qdurca_xmla,qdurca_kmn,qdurca_kmp,qdurca_kmla,
 !     3              qdurca_kmxi
 !             stop 3
@@ -155,6 +157,7 @@ c *** URCA et al. PROCESSES:
              qdurca_kmp=qdurca_kmp*fhad(i)
              qdurca_kmla=qdurca_kmla*fhad(i)
              qdurca_kmxi=qdurca_kmxi*fhad(i)
+             qdurca_knla=qdurca_knla*fhad(i)
             else
              qdurca_np=0.0d0
              qdurca_lap=0.0d0
@@ -296,8 +299,8 @@ c *** ADDING EVERYTHING:
      2   qmurca_nucl+qbrem_nucl+qmurca_hyp+qbrem_hyp+
      3   qdurca_np+qdurca_lap+qdurca_smn+qdurca_smla+qdurca_sms0+
       !!Added by AD
-     4   qdurca_xmla+qdurca_kmn+qdurca_kmp+qdurca_kmla+qdurca_kmxi
-     5   qfast+
+     4   qdurca_xmla+qdurca_kmn+qdurca_kmp+qdurca_kmla+qdurca_kmxi+
+     5   qdurca_knla+qfast+
      6   qdurca_q+qmurca_q+qstrange+
 !     7   qpbf_n1s0+qpbf_n3p2+qpbf_p1s0+qpbf_q+
       !!Added by AD

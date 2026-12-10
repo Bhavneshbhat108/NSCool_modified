@@ -13,7 +13,7 @@ c *********************************************************************
      2     8a12,3x,
      3     4a12,3x,
      4     7a5,
-     5     a5,3a7)')
+     5     a5,3a7,a5)')
      1     'i  ','rad  ','emas  ','rho  ','pres ','nb ',
 !     2     ' kf(e)','kf(mu)',' kf(p)',' kf(n)',
 !     2        'kf(la)','kf(S-)','kf(S0)','kf(S+)',
@@ -21,7 +21,7 @@ c *********************************************************************
      3       'Y_lambda','Y_Xi-','Y_K-','Y_pDU',
      4     'Tc(n) ','Tc(p) ','Tc(la) ','Tc(xi) ',
      5     'npDU','LpDU','XLDU','nKU','pKU','LKU','XKU',
-     6     'nSF',' Acel',' Aion',' Zion'
+     6     'nSF',' Acel',' Aion',' Zion','nLKU'
         write(49,*)
 c       Print out core:
         do i=0,icore
@@ -34,7 +34,7 @@ c     Slightly modified by AD on 20240416
      2      1p8e12.3,3x,
      3      1p4e12.3,3x,
      4      7i5,
-     5      a5,3a7)')
+     5      a5,3a7,i5)')
      1      i,rad(i)/100.,emas(i),rrho(i),pres(i),bar(i),
      2        yelect(i),ymuon(i),yprot(i),yneutr(i),
          !Modified by AD
@@ -43,7 +43,7 @@ c     Slightly modified by AD on 20240416
      5      tcn(i),tcp(i),tcla(i),tcxm(i),
      6      idurca_np(i),idurca_lap(i),idurca_xmla(i),
      7        idurca_kmn(i),idurca_kmp(i),idurca_kmla(i),idurca_kmxi(i),
-     8      what,' N/A ',' N/A ',' N/A '
+     8      what,' N/A ',' N/A ',' N/A ',idurca_knla(i)
         end do
 c       Print out inner crust:
         do i=icore+1,idrip
@@ -100,7 +100,7 @@ c ***********************************************************************
        mdurca=-1.d0
        rhodurca=-1.d0
        do i=0,icore
-        if(idurca_np(i).eq.1)then
+        if(idurca_np(i).gt.0)then
          rdurca=rad(i)
          mdurca=emas(i)
          rhodurca=rrho(i)
@@ -122,6 +122,7 @@ c ***********************************************************************
 
        write(19,*)
        write(19,*)model
+       write(19,*) '# KC mode, mass convention:',inu_kc,ikc_mass
        write(19,*)
        write(19,1230)'#Mstar    =',    mstar,'Rstar     =',    rstar
        if(rdurca.gt.0.)then
@@ -205,18 +206,18 @@ c ***********************************************************************
 !     1    '   ','[years]',' at inf [K] ',
 !     2    '[erg/sec]','[erg/sec]','[erg/sec]'
           !Added by AD
-          write(19,'(a8,a12,5x,4a12,14a13)')
+          write(19,'(a8,a12,5x,4a12,15a13)')
      1         '#Step',' Time  ',' Teff   ',
      2         ' L_phot  ',' L_nu   ',' L_heat ','L_Brems','L_MU',
      3         'L_PBFn1','L_PBFn3','L_PBFp1','L_PBFL1','L_PBFX1',
      4         'L_DU','L_LpDU','L_XLDU','L_KUN','L_KUP','L_KULA',
-     5         'L_KUXM'
-          write(19,'(a8,a12,5x,4a12,14a13)')
+     5         'L_KUXM','L_KUNL'
+          write(19,'(a8,a12,5x,4a12,15a13)')
      1         '   ','[years]',' at inf [K] ',
      2         '[erg/sec]','[erg/sec]','[erg/sec]','[erg/s]','[erg/s]',
      3         '[erg/s]','[erg/s]','[erg/s]','[erg/s]','[erg/s]',
      4         '[erg/s]','[erg/s]','[erg/s]','[erg/s]','[erg/s]',
-     5         '[erg/s]','[erg/s]'
+     5         '[erg/s]','[erg/s]','[erg/s]'
 
         write(19,*)
  1231   format(a8,a12,5x,4a12)

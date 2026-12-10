@@ -17,6 +17,9 @@
 c-------------------------------------------------------------------
 c The effective masses ms** are the ratio of the 
 c Landau effective mass to the free mass.
+c Exception: the older Y+K table has ambiguous mass labels. For the
+c new KC rates only, IKC_MASS specifies Dirac/free or Landau/free;
+c kc_masses uses the definitions in note-on-emissivity-Table.pdf.
 c The Fermi momenta are in units of fm^-1
 c-------------------------------------------------------------------
 

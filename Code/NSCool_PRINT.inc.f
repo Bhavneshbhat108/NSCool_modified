@@ -27,7 +27,7 @@ c *********************************************************************
 !     2       'Rad [m]  ','Rho [gm/cc]','exp(phi)','dvol ',
 !     4       'Temp [K]  ','Lum [Lsun]  '
 
-        write(10,'(a6,4a15,2x,2a15,2x,14a14)')
+        write(10,'(a6,4a15,2x,2a15,2x,15a14)')
      1       '#zone ',
      2       'Rad [m]  ','Rho [gm/cc]','exp(phi)','dvol ',
      3       'Temp [K]  ','Lum [Lsun]  ' , 
@@ -35,7 +35,8 @@ c *********************************************************************
      5       'e_PBFn1 (cgs)','e_PBFn3 (cgs)','e_PBFp1 (cgs)',
      6       'e_PBFL1 (cgs)','e_PBFX1 (cgs)','e_DU (cgs)',
      7       'e_LpDU (cgs)','e_XLDU (cgs)','e_KUN (cgs)',
-     8       'e_KUP (cgs)', 'e_KULA (cgs)', 'e_KUXL (cgs)'
+     8       'e_KUP (cgs)', 'e_KULA (cgs)', 'e_KUXL (cgs)',
+     9       'e_KUNL (cgs)'
 
 516     format(
      1       a6,
@@ -56,7 +57,7 @@ c *********************************************************************
 !     1        i,
 !     2        rad(i)/1.d2,rrho(i),ephi(i),dvol(i)+dvol(i+1),
 !     3        temperature/ephi(i),lumino/e2phi(i-1)
-         write(10,'(i5,1x,1p4e15.7,2x,1p2e15.7,2x,14es14.6)')
+         write(10,'(i5,1x,1p4e15.7,2x,1p2e15.7,2x,15es14.6)')
      1        i,
      2        rad(i)/1.d2,rrho(i),ephi(i),dvol(i)+dvol(i+1),
      3        temperature/ephi(i),lumino/e2phi(i-1),
@@ -65,7 +66,7 @@ c *********************************************************************
      6        qpbf_L1S0(i),qpbf_X1S0(i),
      7        qdurca_np(i),qdurca_lap(i),
      8        qdurca_xmla(i),qdurca_kmn(i),qdurca_kmp(i),
-     9        qdurca_kmla(i),qdurca_kmxi(i)
+     9        qdurca_kmla(i),qdurca_kmxi(i),qdurca_knla(i)
 !     4        e_mu(i),e_du(i),e_ldu(i),e_xdu(i),e_ku(i)
         end do
         write(10,*)
@@ -122,13 +123,13 @@ c*********************************************************************
 !     1               lum(imax-1)*lsol,lnu*lsol,lh*lsol
 ! 601    format(i8,1p1e12.3,5x,1p4e12.3)
           !Added by AD
-          write(19,'(i8,1p1e12.3,5x,1p4e12.3,14es13.5)')
+          write(19,'(i8,1p1e12.3,5x,1p4e12.3,15es13.5)')
      1         istep,(time+dtime)/year,teffective,
      2         lum(imax-1)*lsol,lnu*lsol,lh*lsol,
      3         lbrem_nucl,lmurca_nucl,lpbf_n1S0,lpbf_n3P2,
      4         lpbf_p1S0,lpbf_L1S0,lpbf_X1S0,
      5         lqdurca_np,lqdurca_lap,lqdurca_xmla,lqdurca_kmn,
-     6         lqdurca_kmp,lqdurca_kmla,lqdurca_kmxi
+     6         lqdurca_kmp,lqdurca_kmla,lqdurca_kmxi,lqdurca_knla
 
 c*********************************************************************
        else

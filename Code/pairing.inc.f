@@ -11,7 +11,7 @@ c April 2004: seperate Tc for flavor AND color:
      3          tcs1(0:isize),tcs2(0:isize),tcs3(0:isize)
 
 !!Modified by AD
-      common/superfluid/tcn,tcp,tcla,tcsm,tcs0,tcsp,tcxm
+      common/superfluid/tcn,tcp,tcla,tcsm,tcs0,tcsp,tcxm,
      2	                tcuu,tcdd,tcss,tcud,tcus,tcds,
      3		        tcu,tcd,tcs,
      4                  tcu1,tcu2,tcu3,tcd1,tcd2,tcd3,tcs1,tcs2,tcs3,

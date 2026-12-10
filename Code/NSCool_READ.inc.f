@@ -1,3 +1,34 @@
+c KC controls are optional and apply only to the Y+K EOS format.
+c A missing file selects legacy rates; invalid settings are an error.
+      inu_kc=0
+      ikc_mass=1
+      if (version.eq.'Y+K') then
+       inquire(file='Code/Data_Files/KC_PARAM.dat',exist=kc_exists)
+       if (kc_exists) then
+        open(unit=23,file='Code/Data_Files/KC_PARAM.dat',
+     1       status='old',iostat=ios_kc)
+        if (ios_kc.ne.0) then
+         write(6,*) 'Cannot open KC_PARAM.dat'
+         stop 1
+        end if
+        read(23,*,iostat=ios_kc) inu_kc,ikc_mass
+        close(23)
+        if (ios_kc.ne.0) then
+         write(6,*) 'Cannot read KC_PARAM.dat'
+         stop 1
+        end if
+        if (inu_kc.lt.0.or.inu_kc.gt.2) then
+         write(6,*) 'INU_KC must be 0, 1, or 2'
+         stop 1
+        end if
+        if (ikc_mass.ne.1.and.ikc_mass.ne.2) then
+         write(6,*) 'IKC_MASS must be 1 (Dirac) or 2 (Landau)'
+         stop 1
+        end if
+       end if
+       write(6,*) 'KC mode, EOS mass convention =',inu_kc,ikc_mass
+      end if
+
 c *********************************************************************
 c ************     Read Filenames for Physics    **********************
 c *********************************************************************

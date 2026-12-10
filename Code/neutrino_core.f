@@ -352,7 +352,7 @@ c *********************************************************************
      2                     qdurca_smn,qdurca_smla,qdurca_sms0,
 !!Added by AD
      3     qdurca_xmla,qdurca_kmn,qdurca_kmp,qdurca_kmla,
-     4     qdurca_kmxi)
+     4     qdurca_kmxi,qdurca_knla)
 c **** checked partially on March 30, 1993
 c**********************************************************************
 c    From Levenfish & Yakovlev, Astron. Lett. 20 (1994), p. 43        *
@@ -367,6 +367,9 @@ c**********************************************************************
       INCLUDE 'pairing.inc.f'
       INCLUDE 'fermi.inc.f'
       INCLUDE 'control_nu.inc.f'
+      INCLUDE 'control_kc.inc.f'
+      dimension kc_kf(4),kc_ratio(4),kc_q(7)
+      integer kc_error
 c ***************************
 c      INCLUDE 'profile_nu.inc.f'
 
@@ -388,6 +391,7 @@ c      r_3p2C(u)=1.d0/0.d0
 
 c****************************
 
+      qdurca_knla=0.d0
       rmn = mstn(i)
       rmp = mstp(i)
       rmla=mstla(i)
@@ -574,6 +578,35 @@ c xi + k^---> xi+l^-
        qdurca_kmxi= 0.d0
       end if
 
+c Relativistic or matching NR rates from Muto (2026), before pairing.
+c EOS convention is explicit; all seven rates evaluate e and mu
+c thresholds independently rather than relying on legacy Urca flags.
+      if (inu_kc.ne.0) then
+       kc_kf(1)=kfn(i)
+       kc_kf(2)=kfp(i)
+       kc_kf(3)=kfla(i)
+       kc_kf(4)=kfxi(i)
+       kc_ratio(1)=mstn(i)
+       kc_ratio(2)=mstp(i)
+       kc_ratio(3)=mstla(i)
+       kc_ratio(4)=mstxm(i)
+       call kc_emissivities(inu_kc,ikc_mass,t,thetaK(i),
+     1                      kc_kf,kc_ratio,kfe(i),kfm(i),kc_q,
+     2                      kc_error)
+       if (kc_error.ne.0) then
+        write(6,*) 'Invalid KC masses: zone, error =',i,kc_error
+        write(6,*) 'Check IKC_MASS and the EOS mass columns'
+        stop 1
+       end if
+       qdurca_np=kc_q(1)
+       qdurca_lap=kc_q(2)
+       qdurca_kmn=kc_q(3)
+       qdurca_kmp=kc_q(4)
+       qdurca_kmla=kc_q(5)
+       qdurca_kmxi=kc_q(6)
+       qdurca_knla=kc_q(7)
+      end if
+
 c **** effect of superfluidity :
 
 c (Note : isf is the zone where neutron pairing shifts from 3P2 to 1S0)
@@ -650,6 +683,9 @@ c****
       qdurca_kmp=r_kmp*qdurca_kmp
       qdurca_kmxi=r_kmxi*qdurca_kmxi
       qdurca_kmla=r_kmla*qdurca_kmla
+c The PDF is unpaired; retain the existing min-reduction prescription
+c for the new mixed n-Lambda channel as a separate approximation.
+      qdurca_knla=min(rn,rla)*qdurca_knla
       !write(*,*) r_kmxi,r_kmla,rate_kmxi,rate_kmla
       !stop 4
 c      qdurca =qdurca_np  + qdurca_lap +
